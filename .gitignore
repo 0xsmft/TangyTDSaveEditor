@@ -1,7 +1,9 @@
 # Binaries
 **/bin/
-!vendor/bin/premake/
 bin-int/
+
+# GLFW Binaries
+!TangyTDSaveEditor/vendor/glfw/Bin/
 
 # log files
 *.log
