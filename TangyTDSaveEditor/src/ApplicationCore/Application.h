@@ -15,6 +15,7 @@ public:
 
 	void Run();
 	void BuildRenderCommands();
+	void Close();
 
 	std::filesystem::path OpenFolder() const;
 
@@ -28,5 +29,6 @@ private:
 	ImGuiLayer m_UILayer;
 	EditorLayer m_EditorLayer;
 
+	bool m_Running = true;
 	float m_Timestep = 0.0f, m_LastFrameTime = 0.0f;
 };

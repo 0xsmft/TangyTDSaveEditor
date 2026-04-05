@@ -41,7 +41,8 @@ void EditorLayer::OnImGuiRender()
 			if( ImGui::MenuItem( "Change Directory" ) )
 			{
 				m_SaveState.reset();
-				m_ShowPickSaveFilePopup = true;
+				m_SaveFilePaths.clear();
+				m_ShowSetSaveDirFolder = true;
 			}
 
 			if( ImGui::MenuItem( "Save" ) )
@@ -57,6 +58,7 @@ void EditorLayer::OnImGuiRender()
 
 			if( ImGui::MenuItem( "Quit" ) )
 			{
+				Application::Get().Close();
 			}
 
 			ImGui::EndMenu();
@@ -172,7 +174,7 @@ void EditorLayer::DrawPickSavePopup()
 
 		if( ImGui::Button( "Quit" ) )
 		{
-//			Application::Get().Close();
+			Application::Get().Close();
 		}
 
 		ImGui::EndPopup();

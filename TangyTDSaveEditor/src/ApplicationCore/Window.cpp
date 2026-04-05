@@ -1,6 +1,8 @@
 #include "sppch.h"
 #include "Window.h"
 
+#include "Application.h"
+
 Window::Window()
 {
 }
@@ -12,6 +14,12 @@ void Window::Create( uint32_t width, uint32_t height )
 	// Disable default OpenGL API.
 	glfwWindowHint( GLFW_CLIENT_API, GLFW_NO_API );
 	m_pWindow = glfwCreateWindow( width, height, "Save Editor", nullptr, nullptr );
+
+	glfwSetWindowCloseCallback( m_pWindow,
+		[]( GLFWwindow* pWindow )
+	{
+		Application::Get().Close();
+	} );
 }
 
 float Window::GetTime()

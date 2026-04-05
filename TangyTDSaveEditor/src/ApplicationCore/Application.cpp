@@ -20,7 +20,7 @@ void Application::Run()
 
 	m_UILayer.Init();
 
-	while( !m_Window.ShouldClose() )
+	while( m_Running )
 	{
 		m_Window.PollEvents();
 
@@ -53,6 +53,11 @@ void Application::BuildRenderCommands()
 	m_EditorLayer.OnImGuiRender();
 
 	m_UILayer.EndRender();
+}
+
+void Application::Close()
+{
+	m_Running = false;
 }
 
 std::filesystem::path Application::OpenFolder() const
