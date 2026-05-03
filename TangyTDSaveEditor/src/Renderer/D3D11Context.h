@@ -16,6 +16,7 @@ public:
 	void Begin();
 	void End();
 	void Terminate();
+	void Resize( uint32_t w, uint32_t h );
 
 private:
 	ID3D11Device* m_pDevice = nullptr;

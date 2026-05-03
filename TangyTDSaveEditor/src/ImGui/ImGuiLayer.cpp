@@ -9,6 +9,9 @@
 #include <backends/imgui_impl_dx11.h>
 #include <backends/imgui_impl_glfw.h>
 
+#include "EmbededFonts/NotoSansAll.embed"
+#include "EmbededFonts/Atkinson.embed"
+
 ImGuiLayer::ImGuiLayer()
 {
 }
@@ -29,6 +32,10 @@ void ImGuiLayer::Init()
 	rIO.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;       // Enable Multi-Viewport / Platform Windows
 
 	Styles::Dark();
+
+	ImFontConfig cfg{};
+	cfg.FontDataOwnedByAtlas = false;
+	rIO.Fonts->AddFontFromMemoryTTF( ( void* ) GAtkinsonHyperlegibleNextRegularEmbedded, sizeof( GAtkinsonHyperlegibleNextRegularEmbedded ), 20.0f, &cfg );
 
 	ImGui_ImplGlfw_InitForOther( Application::Get().GetWindow().GetGLFWWindow(), true );
 

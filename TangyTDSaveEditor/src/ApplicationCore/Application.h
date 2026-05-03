@@ -16,6 +16,7 @@ public:
 	void Run();
 	void BuildRenderCommands();
 	void Close();
+	void OnResize( uint32_t w, uint32_t h );
 
 	std::filesystem::path OpenFolder() const;
 

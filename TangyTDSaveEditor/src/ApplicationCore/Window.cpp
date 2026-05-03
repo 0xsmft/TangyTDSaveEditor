@@ -13,18 +13,24 @@ void Window::Create( uint32_t width, uint32_t height )
 
 	// Disable default OpenGL API.
 	glfwWindowHint( GLFW_CLIENT_API, GLFW_NO_API );
-	m_pWindow = glfwCreateWindow( width, height, "Save Editor", nullptr, nullptr );
+	m_pWindow = glfwCreateWindow( width, height, "TangyTD Save Editor v1.0.1", nullptr, nullptr );
 
 	glfwSetWindowCloseCallback( m_pWindow,
 		[]( GLFWwindow* pWindow )
 	{
 		Application::Get().Close();
 	} );
+
+	glfwSetFramebufferSizeCallback( m_pWindow, 
+		[]( GLFWwindow* pWindow, int w, int h ) 
+	{
+		Application::Get().OnResize( w, h );
+	} );
 }
 
 float Window::GetTime()
 {
-	return glfwGetTime();
+	return ( float ) glfwGetTime();
 }
 
 void Window::Destroy()
@@ -71,5 +77,10 @@ uint32_t Window::GetHeight() const
 
 bool Window::Maximized() const
 {
-	return false;
+	return glfwGetWindowAttrib( m_pWindow, GLFW_MAXIMIZED );
+}
+
+bool Window::Minimized() const
+{
+	return glfwGetWindowAttrib( m_pWindow, GLFW_ICONIFIED );
 }

@@ -4,6 +4,8 @@
 #include <ShObjIdl.h>
 #include <ShlObj.h>
 
+#include <thread>
+
 Application::Application()
 {
 	m_Window.Create( 1280u, 720u );
@@ -24,12 +26,17 @@ void Application::Run()
 	{
 		m_Window.PollEvents();
 
-		// New frame vvvv
-		m_RendererContext.Begin();
+		if( !m_Window.Minimized() )
 		{
-			BuildRenderCommands();
+			// New frame vvvv
+			m_RendererContext.Begin();
+			{
+				BuildRenderCommands();
+			}
+			m_RendererContext.End();
 		}
-		m_RendererContext.End();
+		else
+			std::this_thread::sleep_for( std::chrono::milliseconds( 1 ) );
 
 		const float time = ( float ) m_Window.GetTime();
 		const float frametime = time - m_LastFrameTime;
@@ -58,6 +65,11 @@ void Application::BuildRenderCommands()
 void Application::Close()
 {
 	m_Running = false;
+}
+
+void Application::OnResize( uint32_t w, uint32_t h )
+{
+	m_RendererContext.Resize( w, h );
 }
 
 std::filesystem::path Application::OpenFolder() const

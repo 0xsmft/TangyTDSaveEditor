@@ -25,6 +25,7 @@ public:
 	uint32_t GetHeight() const;
 
 	bool Maximized() const;
+	bool Minimized() const;
 
 private:
 	void Destroy();

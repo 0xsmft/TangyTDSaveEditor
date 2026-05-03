@@ -62,3 +62,28 @@ void DirectXContext::Terminate()
 	DX_FREE_RESOURCE( m_pSwapchain );
 	DX_FREE_RESOURCE( m_pDevice );
 }
+
+void DirectXContext::Resize( uint32_t w, uint32_t h )
+{
+	m_pDeviceContext->OMSetRenderTargets( 0, 0, 0 );
+	m_pRenderTargetView->Release();
+
+	m_pSwapchain->ResizeBuffers( 2, 0, 0, DXGI_FORMAT_B8G8R8A8_UNORM, 0 );
+	
+	ID3D11Texture2D* pBackBuffer = nullptr;
+	m_pSwapchain->GetBuffer( 0, IID_PPV_ARGS( &pBackBuffer ) );
+
+	m_pDevice->CreateRenderTargetView( pBackBuffer, nullptr, &m_pRenderTargetView );
+
+	pBackBuffer->Release();
+
+	D3D11_VIEWPORT viewport{};
+	viewport.Width = ( float ) w;
+	viewport.Height = ( float ) h;
+	viewport.MinDepth = 0.0f;
+	viewport.MaxDepth = 1.0f;
+	viewport.TopLeftX = 0.0f;
+	viewport.TopLeftY = 0.0f;
+
+	m_pDeviceContext->RSSetViewports( 1, &viewport );
+}
